@@ -17,23 +17,23 @@
   </a>
 
   <script>
-    window.addEventListener("load", function () {
-      if (typeof microsoftTeams !== "undefined") {
-        microsoftTeams.app.initialize().then(function () {
-          microsoftTeams.pages.config.registerOnSaveHandler(function (saveEvent) {
-            microsoftTeams.pages.config.setConfig({
-              entityId: "it-helpdesk-channel-tab",
-              contentUrl: window.location.href.split("?")[0],
-              websiteUrl: "https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa",
-              suggestedDisplayName: "ICT Helpdesk"
-            }).then(function () {
-              saveEvent.notifySuccess();
-            });
+    (async () => {
+      try {
+        await microsoftTeams.app.initialize();
+        microsoftTeams.pages.config.registerOnSaveHandler((saveEvent) => {
+          microsoftTeams.pages.config.setConfig({
+            entityId: "it-helpdesk-channel-tab",
+            contentUrl: window.location.origin + window.location.pathname,
+            websiteUrl: "https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa",
+            suggestedDisplayName: "ICT Helpdesk"
           });
-          microsoftTeams.pages.config.setValidityState(true);
+          saveEvent.notifySuccess();
         });
+        microsoftTeams.pages.config.setValidityState(true);
+      } catch (e) {
+        // Fails silently when opened outside a Teams config dialog
       }
-    });
+    })();
   </script>
 </body>
 </html>
