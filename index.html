@@ -2,17 +2,28 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICT Helpdesk</title>
+  <script src="https://office.net"></script>
   <style>
-    body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; }
-    a { display: inline-flex; align-items: center; gap: 14px; background: #775ea8; color: #ffffff; padding: 24px 48px; border-radius: 12px; text-decoration: none; font-size: 26px; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,0.12); transition: background 0.15s ease; }
-    a:hover { background: #634b91; }
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: "Segoe UI", sans-serif; background: #fff; }
+    a { background: #775ea8; color: #fff; padding: 24px 48px; border-radius: 12px; text-decoration: none; font-size: 26px; font-weight: 500; }
   </style>
 </head>
 <body>
-  <a href="https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa" target="_blank" rel="noopener noreferrer">
-    🌐 Open ICT Helpdesk Portal
-  </a>
+  <a href="https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa" target="_blank" rel="noopener noreferrer">🌐 Open ICT Helpdesk Portal</a>
+  <script>
+    microsoftTeams.app.initialize().then(() => {
+      microsoftTeams.pages.config.registerOnSaveHandler((saveEvent) => {
+        microsoftTeams.pages.config.setConfig({
+          entityId: "it-helpdesk-tab",
+          contentUrl: window.location.origin + window.location.pathname,
+          websiteUrl: "https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa",
+          suggestedDisplayName: "ICT Helpdesk"
+        });
+        saveEvent.notifySuccess();
+      });
+      microsoftTeams.pages.config.setValidityState(true);
+    });
+  </script>
 </body>
 </html>
