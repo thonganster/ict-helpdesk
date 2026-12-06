@@ -23,7 +23,7 @@
           microsoftTeams.pages.config.registerOnSaveHandler(function (saveEvent) {
             microsoftTeams.pages.config.setConfig({
               entityId: "it-helpdesk-channel-tab",
-              contentUrl: window.location.origin + window.location.pathname.replace(/index\.html$/, ""),
+              contentUrl: window.location.href.split("?")[0],
               websiteUrl: "https://icthelpdesk-antoninecollege.msappproxy.net/helpdesk/WebObjects/Helpdesk.woa",
               suggestedDisplayName: "ICT Helpdesk"
             }).then(function () {
